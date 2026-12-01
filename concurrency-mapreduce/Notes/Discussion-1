@@ -1,0 +1,11 @@
+
+OPERATING SYSTEMS: THREE EASY PIECES
+
+piece 1: Virtualisation
+piece 2: Concurency
+piece 3: Persistence
+
+Virtualization: On a OS, different program or process have it's own memory and cpu. It's own is a illusion, because phisical CPU and memory is divided into several parts based configuration of process.
+
+1 physical CPU to Multiple virtual CPU's. This division happen based on time series.
+Memory is divided based on space sharing.
