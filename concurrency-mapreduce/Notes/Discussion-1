@@ -23,3 +23,30 @@ Registers:
     2.2. SP(stack pointer)
     2.3. General purpose
 3. I/O state: These stuff is also shared between the process.
+
+Policies: These are high level rules that let us work securely.
+Mechanisms: How these work together securely with corrupting other process or peek into other process data & restrict access to some private data on disk.
+
+Core Mechanism:
+Limited Direct Execution: 
+
+Limited - security, protection
+
+Direct Exection - Efficiently work since we are running programs directly on H/W. Fast.
+direct execution is not limited, it can do anything & access anything. So, we apply Limited Direct Execution to retrict users based on polocies.
+
+process:
+
+OS -----> A -----> B
+Running mutiple programs on a machine have lot of problesms, from that we will learn about some problems:
+
+problem #1: What if user or process 'A' want to do operation which is restricted?
+Discussion:
+
+problem #2: What if OS want to stop process 'A' and want to run process 'B'? How OS should get access while 'A' still going on?
+Discussion:
+
+problem #3: What if process 'A' does something very slow which taking long period of time?
+Ex: disk I/O
+Discussion:
+
