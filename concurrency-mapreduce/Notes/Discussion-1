@@ -7,5 +7,10 @@ piece 3: Persistence
 
 Virtualization: On a OS, different program or process have it's own memory and cpu. It's own is a illusion, because phisical CPU and memory is divided into several parts based configuration of process.
 
-1 physical CPU to Multiple virtual CPU's. This division happen based on time series.
+1 physical CPU to Multiple virtual CPU's. This division happen based on time sharing.
 Memory is divided based on space sharing.
+This scenario is called multiprogramming
+
+Abstraction: process (~running program)
+Life less bits/bytes is a executable on a disk. We executes the binary(we are giving life to it. Life means stack, heap and program counter), bringing to a running program then it is called as Process.
+
