@@ -14,3 +14,12 @@ This scenario is called multiprogramming
 Abstraction: process (~running program)
 Life less bits/bytes is a executable on a disk. We executes the binary(we are giving life to it. Life means stack, heap and program counter), bringing to a running program then it is called as Process.
 
+Components of process:Every process does have their private resources for it's own usage. The creation of private resources is completely or to a level based on virtualization.
+
+1. Private Memory - address space, which consists of private code segment, heap & stack.
+2. private Registers or CPU - physical registers are same but process share these resources interchangably.
+Registers:
+    2.1. Program Counter
+    2.2. SP(stack pointer)
+    2.3. General purpose
+3. I/O state: These stuff is also shared between the process.
