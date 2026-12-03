@@ -103,3 +103,7 @@ problem #3: What if process 'A' does something very slow which taking long perio
 Ex: disk I/O
 Discussion:
 
+B                                      RFT --------- 
+A               ----T
+OS      ---RFT       --sysCall      --
+Disk   Issues I/O to disk -->  --------(slow)

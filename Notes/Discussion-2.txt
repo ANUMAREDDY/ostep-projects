@@ -46,3 +46,14 @@ ready      B                -----
 
 OS handler can switch to different process is called "context switch".
 
+CPU virtualization: Mechanism:
+
+OS must track different user processes.
+Per process Information: 
+1. State: Ready, Running or Blocked.
+
+Processes states:
+
+        scheduled           Issue I/O           I/O done
+Ready.              Running.            Blocked.          Ready
+        Descheduled
