@@ -25,6 +25,24 @@ mechanism: Limited Direct Execution
 or exception occurs(privileged mode).
 ->Instruction Timer interrupt (privileged mode)
 
-TimeLine
+TimeLine:
+RFT - Return from Trap
+T - Trap
 
-OS(At boot) ----->
+OS(At boot) ----->RFT           -----RFT                Kernel Mode
+                    A ------>R          ---------->     User Mode
+
+-> 'A' wants OS service(system call), that means issue special instruction Trap(X86 called 'int')
+
+Trap transition:
+user to OS(kernel) -> jump into OS & finds the target trap handler.
+Before transition register should save the state, when come back it will resume exec later.
+
+TI - Timer Interrupt
+CS - context switching
+OS---> RFT              ----RFT(CS)
+running    A --------TI
+ready      B                -----
+
+OS handler can switch to different process is called "context switch".
+
