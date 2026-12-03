@@ -1,0 +1,30 @@
+
+CPU Virtualization:
+Virtualization have two set of rules derved under mechanism and policies
+
+CPU background:
+
+While(1){
+    Fectch(PC);
+    Decode(PC); //FigureOut which instruction it is
+    (Increase PC++;)
+    Execute(PC);
+        // Before Execute check modes: Kernel or user
+        //Then check permissions is ithis instruction is ok to execute ?
+        //If not, Raise exception
+            //OS gets involved to handle exception USING EXCEPTION HANDLERS.
+    processInterrupts(s);
+        //Handle pending interrupts -> OS gets involved
+}
+
+mechanism: Limited Direct Execution
+
+@Boot time: OS runds first in privilege mode(kernel mode)                          //sideNote: unprivate/restricted/users all are same.
+-> Install handlers  -> (tell H/W what code to run when exception/interuption/traps)
+-> X86: LIDT(Load Interrupt Decriptor Table Register). LIDT tells the CPU about the location of IDT(Interrupt Descriptor Table). Use it whever an interruption 
+or exception occurs(privileged mode).
+->Instruction Timer interrupt (privileged mode)
+
+TimeLine
+
+OS(At boot) ----->

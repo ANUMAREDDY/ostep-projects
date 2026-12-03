@@ -1,0 +1,105 @@
+
+OPERATING SYSTEMS: THREE EASY PIECES
+
+piece 1: Virtualisation
+piece 2: Concurency
+piece 3: Persistence
+
+Virtualization: On a OS, different program or process have it's own memory and cpu. It's own is a illusion, because phisical CPU and memory is divided into several parts based configuration of process.
+
+1 physical CPU to Multiple virtual CPU's. This division happen based on time sharing.
+Memory is divided based on space sharing.
+This scenario is called multiprogramming
+
+Abstraction: process (~running program)
+Life less bits/bytes is a executable on a disk. We executes the binary(we are giving life to it. Life means stack, heap and program counter), bringing to a running program then it is called as Process.
+
+Components of process:Every process does have their private resources for it's own usage. The creation of private resources is completely or to a level based on virtualization.
+
+1. Private Memory - address space, which consists of private code segment, heap & stack.
+2. private Registers or CPU - physical registers are same but process share these resources interchangably.
+Registers:
+    2.1. Program Counter
+    2.2. SP(stack pointer)
+    2.3. General purpose
+3. I/O state: These stuff is also shared between the process.
+
+Policies: These are high level rules that let us work securely.
+Mechanisms: How these work together securely with corrupting other process or peek into other process data & restrict access to some private data on disk.
+
+Core Mechanism:
+Limited Direct Execution: 
+
+Limited - security, protection
+
+Direct Exection - Efficiently work since we are running programs directly on H/W. Fast.
+direct execution is not limited, it can do anything & access anything. So, we apply Limited Direct Execution to retrict users based on polocies.
+
+process:
+
+OS -----> A -----> B
+Running mutiple programs on a machine have lot of problesms, from that we will learn about some problems:
+
+problem #1: What if user or process 'A' want to do operation which is restricted?
+
+Discussion:
+Restricted operations in control way:
+
+In OS, there is feature called mode. Based on mode types we can access the resources. Mode is called Per CPU Bit.
+    1. Kernel Mode: This mode is used by OS or we can also call this as OS mode. This moe is like admin who all the access even restricted one's.
+    2. User Mode: When we are running process based on use defined executable code then these process only have user mode. This mode doesn't have access to restricted resopurces.
+
+    How to get into these modes ? How to do transition?
+
+    At machine starup or Boot time:
+    We must run OS process(kernel mode) which have access to do anything.
+    want to run user program?
+    There is a special instruction which does both 
+    1. transition into user mode
+    2. Jumps on to some code location in user program.
+
+    Now, user want to do some restricted operation. We  again jump back to kernel mode which have all the privileges.
+    1. Kernel mode
+    2. Jumps to kernel(but a restricted jump).
+
+    when we are transitioning: we have two instruction which trap and return from trap.
+    1. Trap: Go into kernel mode with restricted access based on location with elevated privilege.
+    2. Return to trap: After finishing operation to which process we should go back to..
+    Save enough register state so that we can return properly.
+
+    working:....
+
+    user A ----A'--(trap)-->OS--operation---OS'--(return from trap)---user A
+
+   OS: we call these as system calls.
+   At boot time: 
+        1. kernel mode
+        2. setup trap handlers: Issuing special instructions: tell H/W where trap handlers are in OS memory.
+
+    A': Saves register state
+    OS': Restores register state
+
+
+problem #2: What if OS want to stop process 'A' and want to run process 'B'? How OS should get access while 'A' still going on?
+Discussion:
+
+OS-----> user 'A' ------------------........------------>
+
+Ex: user 'A' keep on running. Let us assume user A is executing a infinite for or while loop.
+
+cooperative: It is not possible switch or interupt the on going process A.
+
+Non-cooperative(Mostly used premptive): It uses time interupt method.
+ Boot OS Setup:
+ 1. Kernel Mode
+ 2. Install trap handlers
+ 3. Start timer interupt handler.
+
+ Now,
+
+ OS ----> user 'A' ---------timer interupt----OS----user 'A'----timer interupt--- 
+
+problem #3: What if process 'A' does something very slow which taking long period of time?
+Ex: disk I/O
+Discussion:
+
