@@ -57,3 +57,70 @@ Processes states:
         scheduled           Issue I/O           I/O done
 Ready.              Running.            Blocked.          Ready
         Descheduled
+
+OS scheduler policy: Is a rule used by the CPU scheduler to decide which process/thread gets the CPU next.
+
+common scheduling policies:
+
+1. First Come, First Served(FCFS)(FIFO)
+
+Process  Arrival   CPU Burst
+p1          0           10
+p2          1           2    
+p3          2           1
+
+Execution: p1 -> p2 -> p3
+
+cons: Can cause convoy effect(slow guys block faster guys). short jobs must wait for the long job.
+
+2. Shortest Job First (SJF):
+Run the process with smallest CPU burst first.
+
+Process  Arrival   CPU Burst
+p1          0           10
+p2          1           2    
+p3          2           1
+
+Execution: p3 -> p2 -> p1
+
+pros: Minimizes average wait time
+cons: problem: OS doesn't know beforehand how long a process will run.
+
+3. Shortest Remaining Time Fist (SRTF): Premptive version of SJF.
+If a new job comes which have less CPU burst time then on-going job then current job will be interrupted.
+
+Process  Arrival   CPU Burst
+p1          0           10
+p2          1           2    
+p3          2           1
+
+Execution: 
+p1 runs -> 10 must
+after 2 ms, p2 arrives
+p2 CPU burst time is less that p1 leftover runtime, p1 > p2
+p1 halted, p2 starts Execution
+After p2 finishes, p1 will be resume.
+Same applies if p3 arrives based on p1 leftover time.
+
+QQ: what if p2 leftover cpu burst time equal to p3 cpu burst time when p3 arrives?
+
+4. Round Robin(RR): Each process get fixed time to process. So, equal distribution of CPU time among process.
+
+Process  Arrival   CPU Burst
+p1          0           10
+p2          1           2    
+p3          2           1
+
+Execution: 
+P1(4)
+P2(4)
+P3(4)
+P1(4)
+P2(2)
+P3(4)
+P1(2)
+
+Cons:
+To small quantum(time).
+1. Context switches increases.
+2. overhead increases.
