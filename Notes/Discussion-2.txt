@@ -159,4 +159,18 @@ Medium Priority Queue
 Low Priority Queue
     FCFS
 
+7. Multilevel Feedback Queue(MLFQ): MLQS + RR(based on quantum)
+
+Queue(q0): RR(quantun: 2ms)
+q1: RR(quantum: 4ms)
+q2: FCFS
+
+Process  Arrival   CPU Burst
+p1          0           10
+p2          1           2    
+p3          2           1
+
+p1: q0(10-2 = 8ms), moved down to q1. p1 will be processed in q2 for 4 ms(LO = 8-4= 4ms). p1 moved down to q2 with LO of 4ms.
+p2: qo is processed in available quantum.
+p3: qo is processed in available quantum.
 
