@@ -173,10 +173,14 @@ Rules:
 3. At start, CPU starts at Higher priority job.
 4. If process uses time slices(quantum) @ given prioroty, at the end of quantum the process will be moved down one level.
 Example: From Higher priority queue to Mid- Higher priority queue.
+5. Every T seconds, move all jobs to higher priority.
 
 QQ: In MLFQ, Every job does start at High priority queue?
 Solution: Yes, In the classic MLFQ(Multi-Level Feedback Queue) scheduler, every job starts in the highest priority queue.
 The scheduler initially assumes a new process might be interative and shorting running job and given highest priority.
+
+QQ: what happens to A long running job? How to ensure long-running jobs make progress? Basically, solve starvation?
+Sol: Idea: Long-running need to move up to Higher priority one's.
 
 Queue(q0): RR(quantun: 2ms)
 q1: RR(quantum: 4ms)
