@@ -21,3 +21,11 @@ Since, B is Gaming I/O. It is always interactive and very swift, otherwise playe
 
 There is no chance for executing job 'A'. Since 'B' always prioritised.
 Solution: Better Accounting for process: If a job uses up quantum, moves down either total at a time or in small intervals.
+
+Paramteres of MLFQ:
+
+QN ...............Q2 Q1 
+
+'N' queues
+'Q' quantum length
+'T' Reset Period.
