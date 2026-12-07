@@ -174,3 +174,22 @@ p1: q0(10-2 = 8ms), moved down to q1. p1 will be processed in q2 for 4 ms(LO = 8
 p2: qo is processed in available quantum.
 p3: qo is processed in available quantum.
 
+preemptive vs Non-preemptive scheduling:
+
+Non-preemptive: Wait until first process finish to process next one.
+Ex: FCFS, SJF
+
+Preemptive: OS can interrupt the running process and gives CPU to another process.
+Ex: RR, MLFQ
+
+CPU Affinity: CPU affinity determines which cpu core a process should use. Modern CPU have multiple cores.
+
+CPU0, CPU1. CPU2, CPU3, CPU4
+
+without Affinity: cache have to be rebuilt repeatedly.
+
+Soft Affinity: Initially, process p1 runs CPU0, process was interupted to run p2. We can move process P1 to run on CPU1.
+Hard Affinity: Same scenario as above but p1 is not allowed to run on CPU1. It should wait until CPU0 gets free.
+
+
+
