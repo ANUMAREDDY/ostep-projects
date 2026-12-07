@@ -174,6 +174,10 @@ Rules:
 4. If process uses time slices(quantum) @ given prioroty, at the end of quantum the process will be moved down one level.
 Example: From Higher priority queue to Mid- Higher priority queue.
 
+QQ: In MLFQ, Every job does start at High priority queue?
+Solution: Yes, In the classic MLFQ(Multi-Level Feedback Queue) scheduler, every job starts in the highest priority queue.
+The scheduler initially assumes a new process might be interative and shorting running job and given highest priority.
+
 Queue(q0): RR(quantun: 2ms)
 q1: RR(quantum: 4ms)
 q2: FCFS
