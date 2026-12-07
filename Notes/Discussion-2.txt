@@ -165,6 +165,15 @@ Low Priority Queue
 
 7. Multilevel Feedback Queue(MLFQ): MLQS + RR(based on quantum)
 
+Priority Queue hierarchy applies here.
+
+Rules:
+1. If priority(A) > priority(B), then A runs but B doesn't.
+2. If priority(A) == priority(B), then RR applies among them.
+3. At start, CPU starts at Higher priority job.
+4. If process uses time slices(quantum) @ given prioroty, at the end of quantum the process will be moved down one level.
+Example: From Higher priority queue to Mid- Higher priority queue.
+
 Queue(q0): RR(quantun: 2ms)
 q1: RR(quantum: 4ms)
 q2: FCFS
