@@ -215,4 +215,32 @@ Soft Affinity: Initially, process p1 runs CPU0, process was interupted to run p2
 Hard Affinity: Same scenario as above but p1 is not allowed to run on CPU1. It should wait until CPU0 gets free.
 
 
+Metrics to evaluate scheduling alogorithms:
 
+Process Timeline:
+
+Arrival --------- waiting ----------- First Run --------- waiting  -------- complete
+  0                  2                    4                  7                  15
+
+1. Turnaround Time(TAT): The time taken by process from arrival to complete.
+        Turaround time = time of Completion - time of arrival           
+
+2. Wait Time (WT): How long a process should wait to complete it's process.
+        WT = Timearound - time of CPU burst
+
+3. Response Time (RT): Time from arrival to time of accessing CPU for first time.
+        RT =  Time of accessing CPU for first time - time of arrival
+
+4. Throughput: No. of process completed in unit time.
+        Throughput = No.of process completed / Total Time
+
+5. CPU utilization: % of Count of time CPU is busy to total time
+        CPU Utilization %  = total time of CPU is busy/ total time x 100
+
+6. Fairness: How equally CPU time is distributed among the process.
+Example: FCFS -> No, RR -> Yes
+
+7. Context Switching Overhead: Context switching happens when CPU changes from process to another process.
+Goal: Reduce no of context switches.
+
+8. Starvation: Process waits if it waits forever to get to CPU.
