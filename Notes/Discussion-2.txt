@@ -103,6 +103,9 @@ After p2 finishes, p1 will be resume.
 Same applies if p3 arrives based on p1 leftover time.
 
 QQ: what if p2 leftover cpu burst time equal to p3 cpu burst time when p3 arrives?
+Option 1: Continue current process (most common)
+Option 2: FCFS among equals
+Option 3: PID/Process ID ordering(Lower PID wins)
 
 4. Round Robin(RR): Each process get fixed time to process. So, equal distribution of CPU time among process.
 
@@ -140,6 +143,7 @@ Least priority process may never get chance to execte.
 Solution: Add priority based on aging of the process.
 
 QQ: p1 is executing then p2 arrives?
+Depends preemptive or Non-preemptive priority scheduling.
 
 6. Multilevel queue scheduling:
 Differest queues exists for different kind of work.
