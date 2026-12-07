@@ -1,0 +1,23 @@
+
+MLFQ(continue....):
+
+I/O: If a jub runs under quantum, then it stays in top queue all the time.
+
+A -> process (Batch job)
+B -> I/O (interactive job)
+
+Processes Execution:
+
+Q1 A       B..B
+q2   A 
+q3      AAA     AAAA
+
+"Gaming" scheduler's:
+
+B   B..B..B..B..B...B 
+  A[half]
+
+Since, B is Gaming I/O. It is always interactive and very swift, otherwise player ou lose game.
+
+There is no chance for executing job 'A'. Since 'B' always prioritised.
+Solution: Better Accounting for process: If a job uses up quantum, moves down either total at a time or in small intervals.
