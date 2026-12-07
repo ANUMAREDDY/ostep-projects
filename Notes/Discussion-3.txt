@@ -69,3 +69,11 @@ MMU(Memory Management Unit): A H/W component inside CPU responsible for:
 2. Protection checks
 3. Page table lookups.
 4. TLB lookups(Translation Lookaside Buffer—a fast hardware cache inside or near the CPU's memory management unit (MMU))
+
+Mechanism #1: Dynamic Relocation ( Base / Bounds): 
+
+1. CPU contains a box called Memory Management Unit.
+2. MMU contains two registers per CPU.
+    2.1. Base register(Transalation): Address in physical memory where AS of current running process starts.
+    2.2. Bounds register(Protection): Address in physical Memory where AS of current running process ends. 
+    checks the VA created is within Boundary of physical memory defined.
