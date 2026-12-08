@@ -77,3 +77,17 @@ Mechanism #1: Dynamic Relocation ( Base / Bounds):
     2.1. Base register(Transalation): Address in physical memory where AS of current running process starts.
     2.2. Bounds register(Protection): Address in physical Memory where AS of current running process ends. 
     checks the VA created is within Boundary of physical memory defined.
+    Ex: If VA is out of bound, then H/W raise exception.
+
+Base/Bounds: 
+  Pros: 
+    1. Fast
+    2. Simple
+  Cons:
+    1. Hard to allocate memory(Finding contigous memory is hard)
+    2. Hard to expand
+    3. Hard to share memory
+
+
+
+
