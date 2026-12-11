@@ -88,6 +88,6 @@ Base/Bounds:
     2. Hard to expand
     3. Hard to share memory
 
-
+Fragmentation is bad which messes the memory.
 
 
