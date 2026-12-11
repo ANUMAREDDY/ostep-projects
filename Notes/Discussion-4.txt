@@ -1,0 +1,17 @@
+Virtual Memory continue...
+
+Mechanisms:
+
+1. Dynamic Relocations:(base/bounds)
+    1.1. segmentation: generalization of base/bounds. --> Sparse Address Space
+        It helps to move segements like code, heap & stack independently into physical memory.
+
+    problem: supports sparseness, but limited.
+    external fragmentation - compact memory.
+
+
+Aside: 2-level of memory control.
+1. Inside virtual address Space
+    C: malloc/free (malloc library)
+    stack: language runtime
+2. OS controls Physical Memory
